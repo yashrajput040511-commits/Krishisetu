@@ -1,0 +1,172 @@
+{
+  "app_name": "KrishiSetu",
+  "personality": "1 iOS-Native Clean (Adapted with Agritech Forest Green palette)",
+  "personality_one_liner": "A high-trust, professional agricultural equipment sharing and rental platform connecting farmers, owners, and administrators across rural India.",
+  "color": {
+    "surface": "#F4F7F4",
+    "onSurface": "#1A2E22",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#2C4A38",
+    "surfaceTertiary": "#E6ECE7",
+    "onSurfaceTertiary": "#3B5C47",
+    "surfaceInverse": "#13231A",
+    "onSurfaceInverse": "#FFFFFF",
+    "muted": "#5C7665",
+    "brand": "#1F4E38",
+    "onBrand": "#FFFFFF",
+    "brandPrimary": "#215E41",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#D0E1D5",
+    "onBrandSecondary": "#153625",
+    "brandTertiary": "#E4EFE7",
+    "onBrandTertiary": "#1F4E38",
+    "success": "#2D6A4F",
+    "onSuccess": "#FFFFFF",
+    "warning": "#D4A373",
+    "onWarning": "#281C0C",
+    "error": "#BC4749",
+    "onError": "#FFFFFF",
+    "info": "#2B5329",
+    "onInfo": "#FFFFFF",
+    "border": "#D5E1D7",
+    "borderStrong": "#A3BDAC",
+    "divider": "#E2EBE4"
+  },
+  "typography": {
+    "displayFontFamily": "PlusJakartaSans",
+    "textFontFamily": "PlusJakartaSans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Use comfortable vertical rhythm with generous padding around content cards and touch targets ≥ 48pt for rugged outdoor usage.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on sticky headers and bottom tab bars over scrolling content",
+      "Apply translucent surface tint ≥70% opacity over photo backdrops"
+    ],
+    "dont's": [
+      "Never blur body text regions or form input fields",
+      "Avoid glass overlays without solid tint coverage"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Auth / Login",
+      "purpose": "Authenticate farmers, equipment owners, and admins with role selection and multilingual prompt.",
+      "states": {
+        "loading": "Authenticating credentials...",
+        "empty": "Enter your registered mobile number or email to proceed.",
+        "error": "Invalid login credentials. Please check your phone/email or register."
+      },
+      "layout": "Clean card container with role selector pills, phone/email input, language toggle (EN, HI, MR), and sticky CTA button."
+    },
+    {
+      "name": "Farmer Marketplace",
+      "purpose": "Browse available agricultural equipment with search, category filters, and location tags.",
+      "states": {
+        "loading": "Loading nearby agricultural machinery...",
+        "empty": "No equipment found matching your filters. Try resetting search.",
+        "error": "Failed to connect to backend server. Tap Retry."
+      },
+      "layout": "Top sticky search bar with category pills, followed by single-column equipment cards featuring high-res imagery, pricing per day, location badge, and booking action."
+    },
+    {
+      "name": "Equipment Detail & Booking",
+      "purpose": "Inspect machinery specifications, owner details, and submit date/time rental booking with overlap validation.",
+      "states": {
+        "loading": "Loading equipment details...",
+        "empty": "Equipment specifications not available.",
+        "error": "Booking conflict detected for selected dates. Choose alternative dates."
+      },
+      "layout": "Full-bleed image hero with gradient scrim, specification badges, owner contact card, date range picker, and sticky bottom booking CTA."
+    },
+    {
+      "name": "Owner Dashboard",
+      "purpose": "Manage equipment listings, review incoming rental requests, approve/reject bookings, and coordinate handover.",
+      "states": {
+        "loading": "Fetching your equipment fleet...",
+        "empty": "You have no active equipment listings. Add your first tractor or harvester.",
+        "error": "Failed to update equipment or booking status."
+      },
+      "layout": "Tabbed management view (My Fleet & Rental Requests) with quick action cards for approving bookings and managing handover status."
+    },
+    {
+      "name": "Handover & Rental Lifecycle",
+      "purpose": "Coordinate farmer-to-farmer handover, pickup confirmation, and return/receipt verification.",
+      "states": {
+        "loading": "Loading handover verification details...",
+        "empty": "No active rental handovers at this time.",
+        "error": "Failed to confirm handover receipt. Please retry."
+      },
+      "layout": "Step-by-step progress timeline for pickup, digital receipt confirmation, and completion sign-off."
+    },
+    {
+      "name": "Admin Monitoring",
+      "purpose": "Monitor platform-wide users, equipment inventory, bookings, and system health.",
+      "states": {
+        "loading": "Loading platform telemetry...",
+        "empty": "No platform records found.",
+        "error": "Admin telemetry request failed."
+      },
+      "layout": "Summary KPI metric cards followed by searchable user and equipment data tables."
+    },
+    {
+      "name": "Settings & Multilingual",
+      "purpose": "Switch between English, Hindi, and Marathi, manage profile, and view app details.",
+      "states": {
+        "loading": "Loading user preferences...",
+        "empty": "No preferences available.",
+        "error": "Failed to save language preference."
+      },
+      "layout": "Grouped settings list rows with icon containers and language picker radio selectors."
+    }
+  ],
+  "images": {
+    "hero_tractor": {
+      "url": "https://images.unsplash.com/photo-1624547481160-d564f43324f9?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "dark": "https://images.unsplash.com/photo-1624547481160-d564f43324f9?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Indian tractor in lush green field"
+    },
+    "harvester": {
+      "url": "https://images.unsplash.com/photo-1706092949220-d526e998b9a6?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Modern harvester equipment"
+    }
+  },
+  "instructions_to_main_agent": "Ensure full multilingual support (English, Hindi, Marathi) across screens. Maintain robust backend communication for MongoDB-backed equipment rentals, date overlap validation, owner approvals, and secure handovers. Use the specified Forest Green Agritech visual identity with >=48pt touch targets for outdoor mobile use."
+}
